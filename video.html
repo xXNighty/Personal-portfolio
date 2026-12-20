@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f0e14">
+  <title>AI INSPECT · Demo Video</title>
+  <link rel="stylesheet" href="fonts.css">
+  <style>
+    :root {
+      --txt: #e7e4ee;
+      --mute: rgba(231, 228, 238, 0.56);
+      --base: #0f0e14;
+      --accent: #72e6a6;
+      --accent-rgb: 114, 230, 166;
+      --violet-rgb: 149, 131, 255;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background: var(--base);
+      color: var(--txt);
+      font-family: "JetBrains Mono", "Cascadia Mono", "Microsoft YaHei", monospace;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 8% 48%, rgba(234, 74, 129, 0.13), transparent 27%),
+        radial-gradient(circle at 91% 46%, rgba(72, 143, 255, 0.12), transparent 29%),
+        radial-gradient(circle at 50% 8%, rgba(var(--violet-rgb), 0.12), transparent 28%),
+        linear-gradient(145deg, #111019, var(--base) 48%, #0b0b11);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 10px;
+      border: 1px solid rgba(231, 228, 238, 0.14);
+      border-radius: clamp(20px, 2.2vw, 38px);
+      box-shadow:
+        inset 0 0 80px rgba(var(--violet-rgb), 0.055),
+        inset 0 0 120px rgba(var(--accent-rgb), 0.025);
+      content: "";
+      pointer-events: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .video-page {
+      width: min(calc(100% - 72px), 1540px);
+      margin: 0 auto;
+      padding: clamp(28px, 4vh, 48px) 0 56px;
+    }
+
+    .video-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: clamp(30px, 5vh, 62px);
+      color: rgba(231, 228, 238, 0.68);
+      font-size: clamp(10px, 0.72vw, 13px);
+      letter-spacing: 0.06em;
+    }
+
+    .video-nav a {
+      padding-bottom: 3px;
+      border-bottom: 1px solid rgba(231, 228, 238, 0.22);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .video-nav a:hover,
+    .video-nav a:focus-visible {
+      color: var(--accent);
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .video-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: clamp(24px, 4vh, 42px);
+    }
+
+    .eyebrow {
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: clamp(10px, 0.72vw, 13px);
+      letter-spacing: 0.13em;
+    }
+
+    h1 {
+      font-size: clamp(38px, 5vw, 86px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.055em;
+    }
+
+    .video-meta {
+      max-width: 360px;
+      color: var(--mute);
+      font-size: clamp(11px, 0.78vw, 13px);
+      line-height: 1.8;
+      text-align: right;
+    }
+
+    .video-frame {
+      position: relative;
+      overflow: hidden;
+      background: #06070a;
+      border: 1px solid rgba(231, 228, 238, 0.16);
+      border-radius: clamp(16px, 1.5vw, 26px);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    }
+
+    .video-frame::before {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 44px rgba(var(--violet-rgb), 0.08);
+      content: "";
+      pointer-events: none;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      max-height: 76vh;
+      background: #000;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+    }
+
+    video[hidden],
+    .video-unavailable[hidden] {
+      display: none;
+    }
+
+    .video-unavailable {
+      display: grid;
+      min-height: min(56vh, 520px);
+      padding: 40px;
+      color: var(--mute);
+      font-size: clamp(12px, 0.85vw, 15px);
+      line-height: 1.8;
+      text-align: center;
+      place-items: center;
+    }
+
+    .video-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+      margin-top: 24px;
+      color: var(--mute);
+      font-size: clamp(10px, 0.72vw, 13px);
+    }
+
+    .github-link {
+      color: var(--txt);
+      border-bottom: 1px solid rgba(var(--accent-rgb), 0.55);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .github-link:hover,
+    .github-link:focus-visible {
+      color: var(--accent);
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    @media (max-width: 720px) {
+      .video-page {
+        width: calc(100% - 32px);
+      }
+
+      .video-heading {
+        grid-template-columns: 1fr;
+      }
+
+      .video-meta {
+        text-align: left;
+      }
+
+      .video-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="video-page">
+    <nav class="video-nav" aria-label="演示视频导航">
+      <span>JIAJIE TANG / AI INSPECT</span>
+      <a href="index.html">BACK TO PORTFOLIO ↗</a>
+    </nav>
+
+    <header class="video-heading">
+      <div>
+        <p class="eyebrow">PROJECT 01 / DEMO VIDEO</p>
+        <h1>工业安全合规智能巡检 Agent</h1>
+      </div>
+      <p class="video-meta">
+        YOLOv8 视觉感知 · LangChain ReAct Agent · Gradio 交互
+      </p>
+    </header>
+
+    <div class="video-frame">
+      <video
+        id="demoVideo"
+        hidden
+        controls
+        autoplay
+        muted
+        playsinline
+        preload="metadata"
+        poster="资料/素材/project-01-成果图.webp"
+      ></video>
+      <p class="video-unavailable" id="videoUnavailable" hidden>
+        演示视频未包含在当前发布包中。项目详情、成果图和 GitHub 仓库仍可正常访问。
+      </p>
+    </div>
+
+    <footer class="video-footer">
+      <span>自然语言指令 → 视觉检测 → 逐人判定 → 巡检报告</span>
+      <a
+        class="github-link"
+        href="https://github.com/xXNighty/yolo-llm-safety-inspector"
+        target="_blank"
+        rel="noopener"
+      >GITHUB REPOSITORY ↗</a>
+    </footer>
+  </main>
+
+  <script src="video-config.js"></script>
+  <script>
+    const video = document.querySelector("#demoVideo");
+    const unavailable = document.querySelector("#videoUnavailable");
+    const source = String(window.PORTFOLIO_VIDEO_SRC || "").trim();
+
+    function showUnavailable() {
+      video.hidden = true;
+      unavailable.hidden = false;
+    }
+
+    async function initializeVideo() {
+      if (!source) {
+        showUnavailable();
+        return;
+      }
+
+      if (location.protocol !== "file:") {
+        try {
+          const response = await fetch(source, {
+            method: "HEAD",
+            cache: "no-store",
+          });
+          if (!response.ok) {
+            showUnavailable();
+            return;
+          }
+        } catch {
+          showUnavailable();
+          return;
+        }
+      }
+
+      video.hidden = false;
+      video.src = source;
+      video.load();
+    }
+
+    video.addEventListener("loadedmetadata", () => {
+      video.play().catch(() => {
+        // 浏览器阻止自动播放时，原生控制栏仍可直接点击播放。
+      });
+    });
+    initializeVideo();
+  </script>
+</body>
+</html>

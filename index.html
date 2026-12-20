@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f0e14">
+  <meta
+    name="description"
+    content="唐嘉杰的个人作品集：视觉算法、AI Agent 应用与 ROS2 机器人仿真项目。"
+  >
+  <title>唐嘉杰 · AI Application & Vision Agent</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="js/three.min.js" defer></script>
+  <script src="gallery-textures.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="music.js" defer></script>
+</head>
+<body class="is-home">
+  <!-- 第一页：保留 experiments-gallery.html 的 WebGL 弧形画廊、玻璃边缘和全部主要交互。 -->
+  <section class="home-page" id="homePage" aria-label="项目主页">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+
+    <button class="ui nav-ui" id="navWork" type="button">AI.EXP</button>
+    <button class="ui nav-ui" id="navGrid" type="button">LIST/GRID</button>
+    <div class="ui c logo" id="logo" aria-label="唐嘉杰个人标识">
+      <svg viewBox="0 0 40 46" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M20 1v12M15 1h10"/>
+        <circle cx="20" cy="22" r="7"/>
+        <circle cx="20" cy="22" r="2.4"/>
+        <path d="M6 22h7M27 22h7M20 29v9M14 38l-4 5M26 38l4 5"/>
+      </svg>
+      <span>TANG</span>
+    </div>
+    <button class="ui nav-ui" id="navAbout" type="button">ABOUT</button>
+    <button class="ui nav-ui" id="navTalk" type="button">LET'S TALK</button>
+
+    <div class="ui" id="title">AI INSPECT</div>
+    <div class="ui" id="rule" aria-hidden="true"><i></i></div>
+
+    <button id="cross" type="button" aria-label="向前切换项目">
+      <span class="cross-fallback" aria-hidden="true">
+        <svg viewBox="0 0 360 300">
+          <defs>
+            <linearGradient id="fallbackBack" x1="78" y1="74" x2="284" y2="238" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#5c4be8"/>
+              <stop offset=".42" stop-color="#b04fd5"/>
+              <stop offset=".72" stop-color="#4a78e9"/>
+              <stop offset="1" stop-color="#d6d9e8"/>
+            </linearGradient>
+            <linearGradient id="fallbackMetal" x1="92" y1="58" x2="278" y2="232" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#f3f5f7"/>
+              <stop offset=".18" stop-color="#9ba3af"/>
+              <stop offset=".48" stop-color="#e5e8eb"/>
+              <stop offset=".74" stop-color="#8d96a4"/>
+              <stop offset="1" stop-color="#d8dce1"/>
+            </linearGradient>
+            <linearGradient id="fallbackEdge" x1="105" y1="70" x2="290" y2="232" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#6be7ff"/>
+              <stop offset=".45" stop-color="#e9fbff"/>
+              <stop offset="1" stop-color="#bf77f0"/>
+            </linearGradient>
+            <linearGradient id="fallbackSheen" x1="85" y1="70" x2="245" y2="220" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#fff" stop-opacity=".82"/>
+              <stop offset=".28" stop-color="#fff" stop-opacity=".06"/>
+              <stop offset=".55" stop-color="#fff" stop-opacity=".48"/>
+              <stop offset=".76" stop-color="#fff" stop-opacity=".02"/>
+              <stop offset="1" stop-color="#cdeeff" stop-opacity=".34"/>
+            </linearGradient>
+            <radialGradient id="fallbackGlow">
+              <stop offset="0" stop-color="#b7d9ff" stop-opacity=".38"/>
+              <stop offset=".46" stop-color="#8c6cff" stop-opacity=".2"/>
+              <stop offset="1" stop-color="#8c6cff" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="fallbackYellow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff09a"/>
+              <stop offset="1" stop-color="#c2a400"/>
+            </linearGradient>
+            <clipPath id="fallbackClip">
+              <path d="M145 54H217V104H267V176H217V226H145V176H95V104H145Z"/>
+            </clipPath>
+          </defs>
+          <ellipse cx="183" cy="151" rx="132" ry="112" fill="url(#fallbackGlow)"/>
+          <g transform="rotate(-12 180 140)">
+            <path d="M163 73H235V123H285V195H235V245H163V195H113V123H163Z" fill="url(#fallbackBack)" stroke="#9ddfff" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M219 75h16v50h50v68h-50v51h-16v-51h50V125h-50z" fill="#7b5fd3" opacity=".76"/>
+            <path d="M147 229h84v16h-84zM113 181h34v48h16v16h-50z" fill="#5d4fa7" opacity=".72"/>
+            <path d="M145 54H217V104H267V176H217V226H145V176H95V104H145Z" fill="url(#fallbackMetal)" stroke="url(#fallbackEdge)" stroke-width="2.4" stroke-linejoin="round"/>
+            <g clip-path="url(#fallbackClip)">
+              <path d="M83 92L224 38L292 107L151 163Z" fill="url(#fallbackSheen)" opacity=".7"/>
+              <path d="M64 183L220 115L287 183L131 251Z" fill="#0d1420" opacity=".2"/>
+              <path d="M153 60H209V100H259V170H209V220H153Z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+            </g>
+            <rect x="215" y="105" width="22" height="17" rx="2.5" fill="#27303c" stroke="#e9f7ff" stroke-opacity=".6"/>
+            <rect x="219" y="108" width="14" height="11" rx="1.4" fill="url(#fallbackYellow)"/>
+            <path d="M129 82h-17v21M111 164h19v43" fill="none" stroke="#c4f2ff" stroke-opacity=".75" stroke-width="2.3"/>
+          </g>
+        </svg>
+      </span>
+      <video id="crossV" muted loop playsinline preload="auto" aria-hidden="true"></video>
+    </button>
+
+    <!-- 双端进入第二页的唯一入口。 -->
+    <button class="page-cue page-cue--down" id="enterContent" type="button" aria-label="进入个人介绍页">
+      <svg viewBox="0 0 70 58" aria-hidden="true">
+        <path d="M8 8L35 31L62 8"/>
+        <path d="M8 28L35 51L62 28"/>
+      </svg>
+    </button>
+
+    <button class="ui footer-ui" id="f1" type="button" aria-pressed="false">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M1.5 4.5h2L6.5 2v8l-3-2.5h-2z"/>
+        <path class="wave" d="M8.5 4a2.5 2.5 0 0 1 0 4M10 2.6a4.6 4.6 0 0 1 0 6.8"/>
+      </svg>
+      <span>SFX</span>
+    </button>
+    <div class="ui footer-ui" id="f2">AI APPLICATION · VISION AGENT</div>
+    <div class="ui footer-ui c" id="f3">JIAJIE TANG</div>
+    <div class="ui footer-ui" id="f4">© 2026</div>
+    <nav class="ui palette-ui" id="pal" aria-label="背景颜色">
+      <button type="button" data-p="0">BLACK</button>
+      <button type="button" data-p="1">RED</button>
+      <button type="button" data-p="2" class="on">GREEN</button>
+      <button type="button" data-p="3">YELLOW</button>
+      <button type="button" data-p="4">BLUE</button>
+    </nav>
+
+    <!-- 点击卡片打开的项目详情层。 -->
+    <div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovH">
+      <button id="ovX" type="button">CLOSE</button>
+      <div id="ovImg">
+        <img id="ovI" alt="">
+        <div id="ovBlocks" aria-hidden="true"></div>
+        <button class="image-expand-button" id="ovExpand" type="button" aria-label="完整查看项目成果图" title="完整查看图片">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M7.5 3H3v4.5M12.5 3H17v4.5M7.5 17H3v-4.5M12.5 17H17v-4.5"/>
+          </svg>
+        </button>
+      </div>
+      <div id="ovTxt">
+        <div class="k" id="ovK">PROJECT 01</div>
+        <h2 id="ovH">工业安全合规智能巡检 Agent</h2>
+        <p id="ovP"></p>
+        <div class="ov-tags" id="ovTags"></div>
+        <p class="ov-result" id="ovResult"></p>
+        <div class="ov-actions">
+          <a id="ovL" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a>
+          <a id="ovVideo" href="video.html?project=01" target="_blank" rel="noopener">
+            <svg viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M6 4.2v9.6L14 9z"/>
+            </svg>
+            DEMO VIDEO
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 媒体查看层：长图以 contain 完整显示。 -->
+    <div id="mediaViewer" role="dialog" aria-modal="true" aria-labelledby="mediaCaption">
+      <button id="mediaClose" type="button">CLOSE</button>
+      <div class="media-stage">
+        <img id="mediaImage" alt="">
+      </div>
+      <p id="mediaCaption"></p>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- 第二页：进入后启用独立滚动容器；内容滚到底也不会越过返回主页。 -->
+  <section class="content-page" id="contentPage" aria-label="关于唐嘉杰" aria-hidden="true" inert>
+    <div class="content-scroll" id="contentScroll">
+      <!-- 靠近顶部的返回入口；滚动时保持在第二页天花板上方。 -->
+      <div class="content-back-rail">
+        <button class="page-cue page-cue--up" id="leaveContent" type="button" aria-label="返回项目主页">
+          <svg viewBox="0 0 70 58" aria-hidden="true">
+            <path d="M8 50L35 27L62 50"/>
+            <path d="M8 30L35 7L62 30"/>
+          </svg>
+        </button>
+        <span class="mobile-page-progress" id="mobilePageProgress" aria-live="polite">01 / 05</span>
+      </div>
+
+      <div class="content-flow">
+        <section class="content-section about-section" id="about" aria-labelledby="aboutTitle">
+          <header class="section-heading">
+            <span>01</span><i>/</i>
+            <h2 id="aboutTitle">About · 关于我</h2>
+          </header>
+          <div class="about-layout">
+            <div class="about-main">
+              <p class="eyebrow">HELLO, I AM</p>
+              <h3>Nytheris Tang <small>唐嘉杰</small></h3>
+              <p class="about-role">懂视觉算法的 AI 应用开发者，探索 Agent 产品化与场景落地</p>
+              <p class="about-description">
+                智能科学与技术本科应届生，拥有计算机视觉基础，熟悉视觉模型训练评估；主攻大模型 Agent
+                业务落地、能力封装与场景方案探索，擅长快速搭建 AI 原型、验证业务效果。兼顾技术实现与需求理解，
+                致力于打造可用、可产品化的 AI 智能应用。
+              </p>
+              <div class="content-tags">
+                <span>AI 应用 + Agent 落地</span>
+                <span>算法 / 视觉 / 大模型 Agent</span>
+                <span>FDE 探索</span>
+                <span>计算机视觉</span>
+              </div>
+              <div class="contact-strip">
+                <a href="mailto:3439315548@qq.com">
+                  <span class="contact-icon contact-icon--email" aria-hidden="true">
+                    <img src="email.png" alt="">
+                  </span>
+                  <span>3439315548@qq.com</span>
+                </a>
+                <a href="https://github.com/xXNighty" target="_blank" rel="noopener">
+                  <span class="contact-icon contact-icon--github" aria-hidden="true">
+                    <img src="github.png" alt="">
+                  </span>
+                  <span>github.com/xXNighty</span>
+                </a>
+                <button type="button" data-copy-wechat>
+                  <span class="contact-icon contact-icon--wechat" aria-hidden="true">
+                    <img src="wechat.png" alt="">
+                  </span>
+                  <span>微信：DreamurrDust45</span>
+                </button>
+              </div>
+            </div>
+            <div class="monogram-card" aria-label="唐嘉杰姓名缩写">
+              <span>NT</span>
+              <small>VISION · AGENT · ROBOTICS</small>
+              <i aria-hidden="true"></i>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section work-section" id="work" aria-labelledby="workTitle">
+          <header class="section-heading">
+            <span>02</span><i>/</i>
+            <h2 id="workTitle">Selected Work · 项目实践</h2>
+          </header>
+          <div class="work-grid">
+            <article class="work-card">
+              <a class="work-image" href="https://github.com/xXNighty/yolo-llm-safety-inspector" target="_blank" rel="noopener">
+                <img src="assets/project-01-cover.webp" alt="工业安全合规智能巡检 Agent 的安全帽检测结果">
+                <span>YOLOv8 · LANGCHAIN</span>
+              </a>
+              <div class="work-copy">
+                <p class="eyebrow">PROJECT 01 / 2026</p>
+                <h3>工业安全合规智能巡检 Agent</h3>
+                <p>自然语言指令 → 视觉检测 → 逐人安全帽判定 → 红绿框可视化与中文巡检报告。</p>
+                <div class="content-tags content-tags--small">
+                  <span>Python</span><span>YOLOv8</span><span>LangChain</span><span>Gradio</span>
+                </div>
+                <a class="text-link" href="https://github.com/xXNighty/yolo-llm-safety-inspector" target="_blank" rel="noopener">查看 GitHub ↗</a>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <a class="work-image" href="https://github.com/xXNighty/Indoor-inspection-robot-scheduling-system" target="_blank" rel="noopener">
+                <img src="assets/project-02-cover.webp" alt="室内巡检机器人调度系统项目封面">
+                <span>ROS2 · GAZEBO</span>
+              </a>
+              <div class="work-copy">
+                <p class="eyebrow">PROJECT 02 / 2026</p>
+                <h3>室内巡检机器人调度系统</h3>
+                <p>ROS2 Humble 四状态调度状态机、差速运动仿真、传感器发布与 RViz2 / Gazebo 双模式可视化。</p>
+                <div class="content-tags content-tags--small">
+                  <span>ROS2 Humble</span><span>Gazebo</span><span>RViz2</span><span>Python</span>
+                </div>
+                <a class="text-link" href="https://github.com/xXNighty/Indoor-inspection-robot-scheduling-system" target="_blank" rel="noopener">查看 GitHub ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-section toolkit-section" id="toolkit" aria-labelledby="toolkitTitle">
+          <header class="section-heading">
+            <span>03</span><i>/</i>
+            <h2 id="toolkitTitle">Toolkit · 工具与能力</h2>
+          </header>
+          <div class="toolkit-grid">
+            <article class="toolkit-card">
+              <p class="eyebrow">01 · AI ENGINEERING</p>
+              <h3>AI 工程与智能体</h3>
+              <div class="content-tags content-tags--small">
+                <span>Python</span><span>YOLOv8</span><span>LangChain</span><span>LLM</span>
+                <span>多模态应用</span><span>AI Agent</span><span>深度学习</span><span>计算机视觉</span>
+              </div>
+            </article>
+            <article class="toolkit-card">
+              <p class="eyebrow">02 · ROBOTICS</p>
+              <h3>机器人与仿真</h3>
+              <div class="content-tags content-tags--small">
+                <span>ROS2 Humble</span><span>Gazebo</span><span>RViz2</span>
+                <span>任务调度</span><span>运动仿真</span><span>室内巡检机器人</span>
+              </div>
+            </article>
+            <article class="toolkit-card">
+              <p class="eyebrow">03 · PRACTICE</p>
+              <h3>工程与工具实践</h3>
+              <div class="content-tags content-tags--small">
+                <span>CLI 开发</span><span>Git</span><span>开源协作</span>
+                <span>自动化脚本</span><span>API 集成</span><span>工具编排</span>
+              </div>
+            </article>
+            <article class="toolkit-card">
+              <p class="eyebrow">04 · DIRECTION</p>
+              <h3>核心项目方向</h3>
+              <div class="content-tags content-tags--small">
+                <span>智能视觉巡检</span><span>机器人调度系统</span>
+                <span>Agent 学习体系</span><span>多平台信息抓取</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-section experience-section" id="experience" aria-labelledby="experienceTitle">
+          <header class="section-heading">
+            <span>04</span><i>/</i>
+            <h2 id="experienceTitle">Experience · 经历</h2>
+          </header>
+          <ol class="timeline">
+            <li>
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <time datetime="2024">2024 — 2028</time>
+              <div>
+                <p class="eyebrow">EDUCATION / BACHELOR</p>
+                <h3>广州软件学院</h3>
+                <p>智能科学与技术 · 本科</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <footer class="content-footer">
+          <span>AI APPLICATION · VISION AGENT</span>
+          <span>JIAJIE TANG · © 2026</span>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- 全局音乐播放器：位于两页和滚动容器之外，因此切页、滚动和打开面板时状态不变。 -->
+  <aside class="music-player" id="musicPlayer" tabindex="0" aria-label="音乐播放器">
+    <div class="music-expanded" id="musicExpanded" aria-hidden="true">
+      <div class="music-panel-head">
+        <div>
+          <strong id="musicPanelTitle">On My Own</strong>
+          <span id="musicPanelArtist">Blitz Kids</span>
+        </div>
+        <time id="musicPanelTime">00:00 / 00:00</time>
+      </div>
+
+      <input
+        class="music-panel-seek"
+        id="musicPanelSeek"
+        type="range"
+        min="0"
+        max="100"
+        step="0.1"
+        value="0"
+        aria-label="完整播放进度"
+      >
+
+      <div class="music-panel-controls">
+        <button id="musicPrevious" type="button" aria-label="上一首">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5 4v12M15 5l-7 5 7 5z"/>
+          </svg>
+        </button>
+        <button class="music-panel-play" id="musicPanelPlay" type="button" aria-label="播放">
+          <svg class="icon-play" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M7 4.5l9 5.5-9 5.5z"/>
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M6.5 4.5v11M13.5 4.5v11"/>
+          </svg>
+        </button>
+        <button id="musicNext" type="button" aria-label="下一首">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M15 4v12M5 5l7 5-7 5z"/>
+          </svg>
+        </button>
+        <button id="musicLoop" type="button" aria-label="单曲循环" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M6 5h8l2 2M14 15H6l-2-2M16 7v3M4 13v-3"/>
+          </svg>
+        </button>
+        <button id="musicShuffle" type="button" aria-label="随机播放" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 6h2l8 8h4M13 5l3 3-3 3M3 14h2l2-2M12 8l1-1h4M13 12l3 3-3 2"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="music-playlist-head">
+        <span>PLAYLIST</span>
+        <span id="musicCount">02</span>
+      </div>
+      <div class="music-playlist-shell">
+        <ol class="music-playlist" id="musicPlaylist" aria-label="音乐歌单"></ol>
+        <button
+          class="music-playlist-track"
+          id="musicPlaylistTrack"
+          type="button"
+          role="scrollbar"
+          aria-controls="musicPlaylist"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-label="点击或拖动翻阅歌单"
+          title="点击或拖动翻阅歌单"
+        >
+          <i id="musicPlaylistThumb" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="music-volume-row">
+        <button id="musicMute" type="button" aria-label="静音">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 8h3l4-3v10l-4-3H3zM13 8a3 3 0 010 4M15.5 5.8a5.5 5.5 0 010 8.4"/>
+          </svg>
+        </button>
+        <input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.72" aria-label="音量">
+        <span id="musicVolumeValue">72%</span>
+      </div>
+    </div>
+
+    <div class="music-main" id="musicMain">
+      <button class="music-play" id="musicPlay" type="button" aria-label="播放">
+        <span class="music-loading" aria-hidden="true"></span>
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5.5l11 6.5-11 6.5z"/>
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5.5v13M16 5.5v13"/>
+        </svg>
+        <svg class="icon-error" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 7v6M12 16.5v.5"/>
+          <circle cx="12" cy="12" r="8.5"/>
+        </svg>
+      </button>
+
+      <button class="music-copy" id="musicCopy" type="button" aria-label="展开音乐控制面板">
+        <span class="music-meta">
+          <strong id="musicTitle">On My Own</strong>
+          <small id="musicArtist">Blitz Kids</small>
+        </span>
+      </button>
+
+      <div
+        class="music-progress"
+        id="musicProgress"
+        role="slider"
+        tabindex="0"
+        aria-label="播放进度"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <i id="musicFill"></i>
+        <b id="musicThumb"></b>
+      </div>
+
+      <time class="music-time" id="musicTime">00:00</time>
+
+      <button class="music-expand" id="musicExpand" type="button" aria-label="展开音乐控制面板" aria-expanded="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3 10l5-5 5 5"/>
+        </svg>
+      </button>
+    </div>
+
+    <audio id="musicAudio" preload="auto" playsinline></audio>
+  </aside>
+
+</body>
+</html>
